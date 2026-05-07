@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ورشة الدب القطبي للصناعة</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Tajawal',sans-serif;direction:rtl;background:#050d1a;color:#e8f0fe;overflow-x:hidden}
+nav{position:sticky;top:0;z-index:100;background:#050d1add;backdrop-filter:blur(12px);border-bottom:1px solid #1e3a5f;padding:14px 40px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:22px;font-weight:900;color:#60a5fa}
+.logo span{color:#fff}
+.nav-links{display:flex;gap:24px;list-style:none}
+.nav-links a{color:#94a3b8;text-decoration:none;font-size:15px;transition:color .2s}
+.nav-links a:hover{color:#60a5fa}
+.nav-btn{background:linear-gradient(135deg,#1d4ed8,#0ea5e9);border:none;color:#fff;padding:10px 24px;border-radius:50px;cursor:pointer;font-family:'Tajawal',sans-serif;font-size:15px;font-weight:700;transition:transform .2s}
+.nav-btn:hover{transform:scale(1.05)}
+
+.hero{min-height:90vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 32px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-100px;left:50%;transform:translateX(-50%);width:800px;height:800px;background:radial-gradient(ellipse,#1d4ed822,transparent 70%);pointer-events:none}
+.hero-badge{background:#1d4ed822;border:1px solid #1d4ed855;color:#60a5fa;padding:8px 20px;border-radius:50px;font-size:14px;margin-bottom:24px;display:inline-block}
+.hero h1{font-size:42px;font-weight:900;line-height:1.3;margin-bottom:20px;background:linear-gradient(135deg,#fff,#60a5fa);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:17px;color:#94a3b8;max-width:560px;margin:0 auto 36px;line-height:1.8}
+.hero-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:linear-gradient(135deg,#1d4ed8,#0ea5e9);border:none;color:#fff;padding:14px 40px;border-radius:50px;cursor:pointer;font-family:'Tajawal',sans-serif;font-size:17px;font-weight:900;transition:transform .2s,box-shadow .2s;box-shadow:0 4px 24px #1d4ed844}
+.btn-primary:hover{transform:scale(1.05);box-shadow:0 6px 32px #1d4ed866}
+.btn-secondary{background:transparent;border:1px solid #1d4ed8;color:#60a5fa;padding:14px 40px;border-radius:50px;cursor:pointer;font-family:'Tajawal',sans-serif;font-size:17px;font-weight:700;transition:all .2s}
+.btn-secondary:hover{background:#1d4ed811}
+.stats{display:flex;gap:40px;justify-content:center;flex-wrap:wrap;margin-top:48px;padding-top:48px;border-top:1px solid #1e3a5f}
+.stat-item{text-align:center}
+.stat-num{font-size:28px;font-weight:900;color:#60a5fa}
+.stat-label{font-size:13px;color:#64748b;margin-top:4px}
+
+.section{padding:80px 40px}
+.section-header{text-align:center;margin-bottom:48px}
+.section-header h2{font-size:30px;font-weight:900;margin-bottom:10px}
+.section-header p{color:#64748b;font-size:16px}
+.accent{color:#60a5fa}
+
+.products-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.product-card{background:#0a1628;border:1px solid #1e3a5f;border-radius:16px;overflow:hidden;transition:all .3s;cursor:pointer}
+.product-card:hover{border-color:#1d4ed8;transform:translateY(-6px);box-shadow:0 12px 40px #1d4ed822}
+.product-img{height:200px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0f1f3d,#1e3a5f);font-size:64px}
+.product-info{padding:20px}
+.product-name{font-size:17px;font-weight:700;margin-bottom:8px}
+.product-desc{font-size:13px;color:#64748b;line-height:1.6;margin-bottom:16px}
+.product-footer{display:flex;justify-content:space-between;align-items:center}
+.product-price{font-size:20px;font-weight:900;color:#60a5fa}
+.product-price span{font-size:13px;color:#64748b}
+.add-btn{background:linear-gradient(135deg,#1d4ed8,#0ea5e9);border:none;color:#fff;padding:8px 20px;border-radius:50px;cursor:pointer;font-family:'Tajawal',sans-serif;font-size:14px;font-weight:700;transition:transform .2s}
+.add-btn:hover{transform:scale(1.05)}
+.badge-new{background:#0ea5e922;border:1px solid #0ea5e955;color:#0ea5e9;padding:3px 10px;border-radius:50px;font-size:11px;margin-bottom:8px;display:inline-block}
+
+.custom-section{background:linear-gradient(135deg,#0a1628,#0f1f3d);border:1px solid #1e3a5f;border-radius:24px;padding:48px;text-align:center;margin:0 40px}
+.custom-section h2{font-size:28px;font-weight:900;margin-bottom:16px}
+.custom-section p{color:#94a3b8;font-size:16px;max-width:500px;margin:0 auto 32px;line-height:1.8}
+.custom-form{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:600px;margin:0 auto;text-align:right}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group.full{grid-column:1/-1}
+.form-group label{font-size:14px;color:#94a3b8}
+.form-group input,.form-group textarea,.form-group select{background:#050d1a;border:1px solid #1e3a5f;border-radius:8px;padding:10px 14px;color:#e8f0fe;font-family:'Tajawal',sans-serif;font-size:14px;outline:none;transition:border .2s}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:#1d4ed8}
+.form-group textarea{resize:vertical;min-height:100px}
+
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.gallery-item{background:linear-gradient(135deg,#0a1628,#1e3a5f);border:1px solid #1e3a5f;border-radius:12px;height:180px;display:flex;align-items:center;justify-content:center;font-size:48px;cursor:pointer;transition:all .3s}
+.gallery-item:hover{transform:scale(1.03);border-color:#1d4ed8}
+
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.feat-card{background:#0a1628;border:1px solid #1e3a5f;border-radius:16px;padding:24px;text-align:center;transition:all .3s}
+.feat-card:hover{border-color:#1d4ed855;transform:translateY(-4px)}
+.feat-icon{font-size:36px;margin-bottom:14px}
+.feat-title{font-size:16px;font-weight:700;margin-bottom:8px}
+.feat-desc{font-size:13px;color:#64748b;line-height:1.6}
+
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.review-card{background:#0a1628;border:1px solid #1e3a5f;border-radius:16px;padding:20px;transition:all .3s}
+.review-card:hover{border-color:#1d4ed855}
+.review-header{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.reviewer-avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#1d4ed8,#0ea5e9);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;color:#fff}
+.reviewer-name{font-size:15px;font-weight:700}
+.reviewer-city{font-size:12px;color:#64748b}
+.stars{color:#f59e0b;font-size:14px;margin-bottom:8px}
+.review-text{font-size:13px;color:#94a3b8;line-height:1.7}
+
+.whatsapp-btn{position:fixed;bottom:24px;left:24px;background:#25d366;border:none;color:#fff;width:56px;height:56px;border-radius:50%;cursor:pointer;font-size:26px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px #25d36644;transition:transform .2s;z-index:999}
+.whatsapp-btn:hover{transform:scale(1.1)}
+
+footer{background:#030912;border-top:1px solid #1e3a5f;padding:40px;text-align:center}
+.footer-logo{font-size:24px;font-weight:900;color:#60a5fa;margin-bottom:8px}
+.footer-text{color:#64748b;font-size:14px;margin-bottom:20px}
+.footer-links{display:flex;gap:20px;justify-content:center;flex-wrap:wrap}
+.footer-links a{color:#64748b;text-decoration:none;font-size:14px;transition:color .2s}
+.footer-links a:hover{color:#60a5fa}
+.footer-bottom{margin-top:24px;padding-top:24px;border-top:1px solid #1e3a5f;color:#374151;font-size:13px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">🐻‍❄️ <span>الدب القطبي</span> للصناعة</div>
+  <ul class="nav-links">
+    <li><a href="#products">المنتجات</a></li>
+    <li><a href="#custom">طلب مخصص</a></li>
+    <li><a href="#gallery">معرض الأعمال</a></li>
+    <li><a href="#reviews">التقييمات</a></li>
+    <li><a href="#contact">تواصل معنا</a></li>
+  </ul>
+  <button class="nav-btn">اطلب الآن</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-badge">🏭 ورشة متخصصة في الصناعات المعدنية</div>
+  <h1>نصنع من الحديد<br>تحفاً تدوم للأبد</h1>
+  <p>ورشة الدب القطبي للصناعة — خبرة عشرين عاماً في تصنيع منتجات الحديد والمعادن بجودة عالمية وأسعار منافسة.</p>
+  <div class="hero-btns">
+    <button class="btn-primary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">🛒 تصفح المنتجات</button>
+    <button class="btn-secondary" onclick="document.getElementById('custom').scrollIntoView({behavior:'smooth'})">⚙️ طلب مخصص</button>
+  </div>
+  <div class="stats">
+    <div class="stat-item"><div class="stat-num" id="s1">0</div><div class="stat-label">مشروع منجز</div></div>
+    <div class="stat-item"><div class="stat-num" id="s2">0</div><div class="stat-label">عميل راضٍ</div></div>
+    <div class="stat-item"><div class="stat-num">20+</div><div class="stat-label">سنة خبرة</div></div>
+    <div class="stat-item"><div class="stat-num">100%</div><div class="stat-label">جودة مضمونة</div></div>
+  </div>
+</section>
+
+<section class="section" id="products">
+  <div class="section-header">
+    <h2>منتجاتنا <span class="accent">المميزة</span></h2>
+    <p>جميع منتجاتنا مصنوعة من أجود أنواع الحديد والمعادن</p>
+  </div>
+  <div class="products-grid">
+    <div class="product-card">
+      <div class="product-img">⚙️</div>
+      <div class="product-info">
+        <div class="badge-new">الأكثر طلباً</div>
+        <div class="product-name">آلة طعج حديد احترافية</div>
+        <div class="product-desc">آلة طعج متطورة للاستخدام الصناعي والورش، متينة وعالية الأداء مع ضمان سنتين.</div>
+        <div class="product-footer">
+          <div class="product-price">٤٥٠٠ <span>ريال</span></div>
+          <button class="add-btn" onclick="alert('تم إضافة المنتج للسلة!')">أضف للسلة</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">🔧</div>
+      <div class="product-info">
+        <div class="badge-new">جديد</div>
+        <div class="product-name">طاولة حداد احترافية</div>
+        <div class="product-desc">طاولة حداد مصنوعة من الحديد الثقيل، سطح مستوٍ ومثبت، مثالية للورش الاحترافية.</div>
+        <div class="product-footer">
+          <div class="product-price">٢٨٠٠ <span>ريال</span></div>
+          <button class="add-btn" onclick="alert('تم إضافة المنتج للسلة!')">أضف للسلة</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">🚛</div>
+      <div class="product-info">
+        <div class="product-name">عربة متنقلة متعددة الاستخدام</div>
+        <div class="product-desc">عربة حديد متينة بعجلات صناعية، مثالية لنقل المعدات والأدوات داخل الورش والمصانع.</div>
+        <div class="product-footer">
+          <div class="product-price">١٢٠٠ <span>ريال</span></div>
+          <button class="add-btn" onclick="alert('تم إضافة المنتج للسلة!')">أضف للسلة</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">🕌</div>
+      <div class="product-info">
+        <div class="badge-new">حصري</div>
+        <div class="product-name">قبب وخيام معدنية جمالية</div>
+        <div class="product-desc">قبب وخيام معدنية بتصاميم جمالية فريدة، مناسبة للحدائق والمجالس الخارجية الفاخرة.</div>
+        <div class="product-footer">
+          <div class="product-price">٨٥٠٠ <span>ريال</span></div>
+          <button class="add-btn" onclick="alert('تم إضافة المنتج للسلة!')">أضف للسلة</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">🏗️</div>
+      <div class="product-info">
+        <div class="product-name">منتجات حديد متنوعة</div>
+        <div class="product-desc">مجموعة متنوعة من منتجات الحديد للاستخدام الصناعي والتجاري، بمواصفات قياسية عالية.</div>
+        <div class="product-footer">
+          <div class="product-price">تبدأ من ٥٠٠ <span>ريال</span></div>
+          <button class="add-btn" onclick="alert('تم إضافة المنتج للسلة!')">أضف للسلة</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">✨</div>
+      <div class="product-info">
+        <div class="badge-new">مميز</div>
+        <div class="product-name">تصنيع مخصص حسب الطلب</div>
+        <div class="product-desc">نصنع لك أي منتج حديدي حسب مواصفاتك ومقاساتك الخاصة بأعلى جودة وأسرع وقت.</div>
+        <div class="product-footer">
+          <div class="product-price">حسب الطلب</div>
+          <button class="add-btn" onclick="document.getElementById('custom').scrollIntoView({behavior:'smooth'})">اطلب الآن</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="custom" style="padding-top:0">
+  <div class="custom-section">
+    <h2>⚙️ اطلب <span class="accent">تصنيعاً مخصصاً</span></h2>
+    <p>أرسل لنا مواصفاتك ومقاساتك وسنتواصل معك خلال 24 ساعة بعرض سعر مفصّل</p>
+    <div class="custom-form">
+      <div class="form-group">
+        <label>الاسم الكامل</label>
+        <input type="text" placeholder="محمد العتيبي">
+      </div>
+      <div class="form-group">
+        <label>رقم الجوال</label>
+        <input type="tel" placeholder="05xxxxxxxx">
+      </div>
+      <div class="form-group full">
+        <label>نوع المنتج المطلوب</label>
+        <select>
+          <option>اختر نوع المنتج</option>
+          <option>آلة طعج</option>
+          <option>طاولة حداد</option>
+          <option>عربة متنقلة</option>
+          <option>قبة أو خيمة معدنية</option>
+          <option>منتج مخصص آخر</option>
+        </select>
+      </div>
+      <div class="form-group full">
+        <label>وصف المنتج والمقاسات</label>
+        <textarea placeholder="اكتب وصفاً تفصيلياً للمنتج المطلوب مع المقاسات والمواصفات..."></textarea>
+      </div>
+      <div class="form-group full" style="text-align:center">
+        <button class="btn-primary" style="width:fit-content;margin:0 auto" onclick="alert('تم إرسال طلبك! سنتواصل معك خلال 24 ساعة')">📤 أرسل طلبك</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="gallery">
+  <div class="section-header">
+    <h2>معرض <span class="accent">أعمالنا</span></h2>
+    <p>نماذج من مشاريعنا المنجزة</p>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item">⚙️</div>
+    <div class="gallery-item">🔩</div>
+    <div class="gallery-item">🏗️</div>
+    <div class="gallery-item">🕌</div>
+    <div class="gallery-item">🔧</div>
+    <div class="gallery-item">✨</div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-header">
+    <h2>لماذا <span class="accent">الدب القطبي؟</span></h2>
+    <p>نقدم أفضل تجربة في الصناعات المعدنية</p>
+  </div>
+  <div class="features-grid">
+    <div class="feat-card"><div class="feat-icon">🏆</div><div class="feat-title">جودة مضمونة</div><div class="feat-desc">نستخدم أجود أنواع الحديد والمعادن مع ضمان على جميع منتجاتنا</div></div>
+    <div class="feat-card"><div class="feat-icon">⚡</div><div class="feat-title">تسليم سريع</div><div class="feat-desc">نلتزم بمواعيد التسليم المحددة مع توصيل لجميع مناطق المملكة</div></div>
+    <div class="feat-card"><div class="feat-icon">💰</div><div class="feat-title">أسعار منافسة</div><div class="feat-desc">أفضل جودة بأفضل سعر مع إمكانية التفاوض على الطلبات الكبيرة</div></div>
+    <div class="feat-card"><div class="feat-icon">🛠️</div><div class="feat-title">تخصيص كامل</div><div class="feat-desc">نصنع حسب مواصفاتك بالضبط مهما كانت التفاصيل دقيقة</div></div>
+  </div>
+</section>
+
+<section class="section" id="reviews">
+  <div class="section-header">
+    <h2>آراء <span class="accent">عملائنا</span></h2>
+    <p>ماذا قال من جربوا منتجاتنا</p>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-header"><div class="reviewer-avatar">عخ</div><div><div class="reviewer-name">عبدالله الخالدي</div><div class="reviewer-city">الرياض</div></div></div>
+      <div class="stars">★★★★★</div>
+      <div class="review-text">جودة ممتازة وتسليم في الوقت المحدد. آلة الطعج تفوق توقعاتي وتعمل بكفاءة عالية.</div>
+    </div>
+    <div class="review-card">
+      <div class="review-header"><div class="reviewer-avatar">سع</div><div><div class="reviewer-name">سلطان العنزي</div><div class="reviewer-city">جدة</div></div></div>
+      <div class="stars">★★★★★</div>
+      <div class="review-text">طلبت قبة معدنية مخصصة وجاءت بالمواصفات بالضبط. فريق محترف وخدمة ممتازة.</div>
+    </div>
+    <div class="review-card">
+      <div class="review-header"><div class="reviewer-avatar">فش</div><div><div class="reviewer-name">فهد الشمري</div><div class="reviewer-city">الدمام</div></div></div>
+      <div class="stars">★★★★★</div>
+      <div class="review-text">تعاملت معهم أكثر من مرة ودائماً النتيجة ممتازة. أنصح الجميع بالتعامل مع الدب القطبي.</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact" style="text-align:center">
+  <div class="section-header">
+    <h2>تواصل <span class="accent">معنا</span></h2>
+    <p>نحن هنا لخدمتك على مدار الساعة</p>
+  </div>
+  <div style="display:flex;gap:20px;justify-content:center;flex-wrap:wrap">
+    <div style="background:#0a1628;border:1px solid #1e3a5f;border-radius:16px;padding:24px 32px;text-align:center">
+      <div style="font-size:32px;margin-bottom:8px">📞</div>
+      <div style="font-weight:700;margin-bottom:4px">اتصل بنا</div>
+      <div style="color:#60a5fa">0500000000</div>
+    </div>
+    <div style="background:#0a1628;border:1px solid #1e3a5f;border-radius:16px;padding:24px 32px;text-align:center">
+      <div style="font-size:32px;margin-bottom:8px">💬</div>
+      <div style="font-weight:700;margin-bottom:4px">واتساب</div>
+      <div style="color:#60a5fa">0500000000</div>
+    </div>
+    <div style="background:#0a1628;border:1px solid #1e3a5f;border-radius:16px;padding:24px 32px;text-align:center">
+      <div style="font-size:32px;margin-bottom:8px">📍</div>
+      <div style="font-weight:700;margin-bottom:4px">الموقع</div>
+      <div style="color:#60a5fa">الرياض — المنطقة الصناعية</div>
+    </div>
+  </div>
+</section>
+
+<button class="whatsapp-btn" onclick="alert('سيتم فتح واتساب!')">💬</button>
+
+<footer>
+  <div class="footer-logo">🐻‍❄️ الدب القطبي للصناعة</div>
+  <div class="footer-text">نصنع من الحديد تحفاً تدوم للأبد</div>
+  <div class="footer-links">
+    <a href="#products">المنتجات</a>
+    <a href="#custom">طلب مخصص</a>
+    <a href="#gallery">معرض الأعمال</a>
+    <a href="#reviews">التقييمات</a>
+    <a href="#contact">تواصل معنا</a>
+  </div>
+  <div class="footer-bottom">© 2025 ورشة الدب القطبي للصناعة — جميع الحقوق محفوظة</div>
+</footer>
+
+<script>
+function animateCounter(id, target) {
+  let count = 0;
+  const step = Math.ceil(target / 60);
+  const timer = setInterval(() => {
+    count = Math.min(count + step, target);
+    document.getElementById(id).textContent = count + '+';
+    if (count >= target) clearInterval(timer);
+  }, 30);
+}
+animateCounter('s1', 500);
+animateCounter('s2', 350);
+</script>
+</body>
+</html>
